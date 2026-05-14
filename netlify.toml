@@ -1,0 +1,14 @@
+# 静态站点：发布 Vite 产物目录；SPA 路由回退到 index.html
+# 自定义域名在 Netlify 控制台 Domain management 中添加 aipcase.xyz
+
+[build]
+  command = "pnpm run build"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

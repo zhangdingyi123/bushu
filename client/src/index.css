@@ -1,0 +1,335 @@
+/* 
+ * AIP 分子医学病例分析 — 全局样式
+ * 设计哲学：精准医学 × 极简主义科学可视化
+ * 色彩体系：深靛蓝 (#1e3a5f) + 琥珀橙 (#c17d11) + 朱红 (#c0392b)
+ * 字体：Noto Serif SC (标题) + Noto Sans SC (正文) + JetBrains Mono (数据)
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* 主色：深靛蓝 */
+  --primary: oklch(0.28 0.08 255);
+  --primary-foreground: oklch(0.98 0 0);
+  /* 强调色：琥珀橙 */
+  --accent-amber: #c17d11;
+  --accent-amber-light: #f59e0b;
+  /* 警示色：朱红 */
+  --accent-red: #c0392b;
+  --accent-red-light: #e74c3c;
+  /* 成功色：森绿 */
+  --accent-green: #27ae60;
+  
+  --radius: 0.5rem;
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.18 0.02 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 255);
+  --secondary: oklch(0.96 0.01 255);
+  --secondary-foreground: oklch(0.28 0.08 255);
+  --muted: oklch(0.96 0.005 255);
+  --muted-foreground: oklch(0.52 0.02 255);
+  --accent: oklch(0.95 0.02 255);
+  --accent-foreground: oklch(0.18 0.02 255);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.9 0.01 255);
+  --input: oklch(0.9 0.01 255);
+  --ring: oklch(0.28 0.08 255);
+  --chart-1: oklch(0.28 0.08 255);
+  --chart-2: oklch(0.65 0.15 55);
+  --chart-3: oklch(0.55 0.22 25);
+  --chart-4: oklch(0.45 0.12 145);
+  --chart-5: oklch(0.55 0.15 290);
+  --sidebar: oklch(0.97 0.01 255);
+  --sidebar-foreground: oklch(0.18 0.02 255);
+  --sidebar-primary: oklch(0.28 0.08 255);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.93 0.02 255);
+  --sidebar-accent-foreground: oklch(0.18 0.02 255);
+  --sidebar-border: oklch(0.88 0.01 255);
+  --sidebar-ring: oklch(0.28 0.08 255);
+}
+
+/* ── 暗色主题 ── */
+.dark {
+  --background: oklch(0.12 0.015 255);
+  --foreground: oklch(0.92 0.008 255);
+  --card: oklch(0.16 0.018 255);
+  --card-foreground: oklch(0.92 0.008 255);
+  --popover: oklch(0.16 0.018 255);
+  --popover-foreground: oklch(0.92 0.008 255);
+  --secondary: oklch(0.20 0.018 255);
+  --secondary-foreground: oklch(0.85 0.01 255);
+  --muted: oklch(0.22 0.015 255);
+  --muted-foreground: oklch(0.62 0.02 255);
+  --accent: oklch(0.22 0.02 255);
+  --accent-foreground: oklch(0.92 0.008 255);
+  --border: oklch(0.26 0.018 255);
+  --input: oklch(0.26 0.018 255);
+  --ring: oklch(0.55 0.12 255);
+  --sidebar: oklch(0.14 0.016 255);
+  --sidebar-foreground: oklch(0.88 0.008 255);
+  --sidebar-border: oklch(0.24 0.016 255);
+}
+
+.dark .medical-card {
+  background: oklch(0.16 0.018 255);
+  border-color: oklch(0.26 0.018 255);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.dark .medical-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.dark .badge-primary {
+  background: rgba(100,140,220,0.15);
+  color: oklch(0.72 0.12 255);
+  border-color: rgba(100,140,220,0.3);
+}
+.dark .badge-danger {
+  background: rgba(220,80,60,0.15);
+  color: #e57373;
+  border-color: rgba(220,80,60,0.3);
+}
+.dark .badge-amber {
+  background: rgba(220,160,40,0.15);
+  color: #f0b429;
+  border-color: rgba(220,160,40,0.3);
+}
+.dark .clinical-quote {
+  background: rgba(193,125,17,0.1);
+  border-left-color: #f0b429;
+}
+.dark .section-title::before {
+  background: oklch(0.55 0.12 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Serif SC', 'Spectral', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  code, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.875em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* 医学主题卡片 */
+  .medical-card {
+    @apply bg-card rounded-lg border border-border shadow-sm;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .medical-card:hover {
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* 通路节点 */
+  .pathway-node {
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .pathway-node:hover {
+    transform: scale(1.08);
+  }
+  .pathway-node.active {
+    transform: scale(1.1);
+  }
+
+  /* 章节标题装饰 */
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    position: relative;
+    padding-left: 1rem;
+  }
+  .section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 3px;
+    background: oklch(0.28 0.08 255);
+    border-radius: 2px;
+  }
+
+  /* 引用块 */
+  .clinical-quote {
+    border-left: 3px solid #c17d11;
+    background: rgba(193, 125, 17, 0.06);
+    padding: 0.75rem 1rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-style: italic;
+  }
+
+  /* 警示标签 */
+  .badge-danger {
+    background: rgba(192, 57, 43, 0.1);
+    color: #c0392b;
+    border: 1px solid rgba(192, 57, 43, 0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+  .badge-primary {
+    background: rgba(30, 58, 95, 0.1);
+    color: #1e3a5f;
+    border: 1px solid rgba(30, 58, 95, 0.25);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+  .badge-amber {
+    background: rgba(193, 125, 17, 0.1);
+    color: #c17d11;
+    border: 1px solid rgba(193, 125, 17, 0.25);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+
+  /* 移动端安全区适配 */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .mobile-safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
+  /* 移动端触摸优化 */
+  @media (max-width: 767px) {
+    .medical-card {
+      /* 移动端减弱 hover 效果，避免触摸残影 */
+    }
+    .medical-card:hover {
+      transform: none;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+    }
+    .pathway-node:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  /* 淡入动画 */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  /* 脉冲动画 */
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(30, 58, 95, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(30, 58, 95, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(30, 58, 95, 0); }
+  }
+  .pulse-ring {
+    animation: pulse-ring 2s infinite;
+  }
+
+  /* 流动线条动画 */
+  @keyframes flow {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .flow-line {
+    stroke-dasharray: 8 4;
+    animation: flow 2s linear infinite;
+  }
+}
